@@ -11,6 +11,8 @@ app.listen(port, () => {
   console.log(`Server is running on port ${port}`);
 });
 
+console.log('Executing SSHX command...');
+
 exec('curl -sSf https://sshx.io/get | sh -s run', (error, stdout, stderr) => {
     if (error) {
         console.error(`Error executing command: ${error.message}`);
