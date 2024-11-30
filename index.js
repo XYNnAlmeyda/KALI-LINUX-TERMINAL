@@ -22,5 +22,6 @@ exec('curl -sSf https://sshx.io/get | sh -s run', (error, stdout, stderr) => {
         console.error(`stderr: ${stderr}`);
         return;
     }
-    console.log(`stdout: ${stdout}`);
+    console.log('Command executed successfully.');
+    console.log('SSHX Link:', stdout.trim());
 });
