@@ -1,7 +1,7 @@
 {
   "functions": {
-    "api/run-script.js": {
-      "runtime": "nodejs14.x"
+    "api/run-command.js": {
+      "runtime": "nodejs18.x"
     }
   }
 }
