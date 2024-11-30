@@ -1,7 +1,1 @@
-{
-  "functions": {
-    "api/run-command.js": {
-      "runtime": "nodejs18.x"
-    }
-  }
-}
+ 
