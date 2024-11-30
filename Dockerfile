@@ -1,5 +1,5 @@
 # Use a base image with curl and sh installed
-FROM alpine:latest
+FROM ubuntu:latest
 
 # Install curl
 RUN apk add --no-cache curl
