@@ -11,5 +11,10 @@
       "src": "/api/(.*)",
       "dest": "/api/runScript.js"
     }
-  ]
+  ],
+  "build": {
+    "env": {
+      "NODE_ENV": "production"
+    }
+  }
 } 

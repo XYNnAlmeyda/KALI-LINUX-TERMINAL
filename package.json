@@ -3,10 +3,13 @@
   "version": "1.0.0",
   "main": "runScript.js",
   "scripts": {
-"start": "node api/runScript.js"
+    "start": "node api/runScript.js"
   },
   "keywords": [],
   "author": "",
   "license": "ISC",
-  "description": ""
+  "description": "",
+  "dependencies": {
+    "tar": "^7.4.3"
+  }
 }
