@@ -1,9 +1,15 @@
 services:
   - type: web
-    name: my-ubuntu-docker-app
+    name: your-service-name
     env: docker
     plan: free
     dockerfilePath: ./Dockerfile
+    envVars:
+      - key: PORT
+        value: 8080
+    ports:
+      - port: 8080
+        protocol: tcp
     buildCommand: ""
     startCommand: ""
-    autoDeploy: true 
+    autoDeploy: true
