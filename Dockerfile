@@ -1,19 +1,22 @@
-# Use the latest Ubuntu image
-FROM ubuntu:latest
+FROM rust:alpine as backend
+WORKDIR /home/rust/src
+RUN apk --no-cache add musl-dev openssl-dev protoc
+RUN rustup component add rustfmt
+COPY . .
+RUN --mount=type=cache,target=/usr/local/cargo/registry \
+    --mount=type=cache,target=/home/rust/src/target \
+    cargo build --release --bin sshx-server && \
+    cp target/release/sshx-server /usr/local/bin
 
-# Install necessary packages
-RUN apt-get update && apt-get install -y \
-    bash \
-    curl \
-    wget \
-    vim \
-    && rm -rf /var/lib/apt/lists/*
+FROM node:lts-alpine as frontend
+RUN apk --no-cache add git
+WORKDIR /usr/src/app
+COPY . .
+RUN npm ci
+RUN npm run build
 
-# Set the working directory
-WORKDIR /app
-
-# Copy any necessary files (if you have scripts or configurations)
-# COPY . .
-
-# Start a bash shell
-CMD ["bash"] 
+FROM alpine:latest
+WORKDIR /root
+COPY --from=frontend /usr/src/app/build build
+COPY --from=backend /usr/local/bin/sshx-server .
+CMD ["./sshx-server", "--listen", "::"]
