@@ -1,20 +1,19 @@
-# Use the official Node.js image.
-# https://hub.docker.com/_/node
-FROM node:18
+# Use the latest Ubuntu image
+FROM ubuntu:latest
 
-# Create and change to the app directory.
-WORKDIR /usr/src/app
+# Install necessary packages
+RUN apt-get update && apt-get install -y \
+    bash \
+    curl \
+    wget \
+    vim \
+    && rm -rf /var/lib/apt/lists/*
 
-# Copy application dependency manifests to the container image.
-# A wildcard is used to ensure both package.json AND package-lock.json are copied.
-# Copying this separately prevents re-running npm install on every code change.
-COPY package*.json ./
+# Set the working directory
+WORKDIR /app
 
-# Install production dependencies.
-RUN npm install --only=production
+# Copy any necessary files (if you have scripts or configurations)
+# COPY . .
 
-# Copy the local code to the container image.
-COPY . .
-
-# Run the web service on container startup.
-CMD [ "npm", "start" ] 
+# Start a bash shell
+CMD ["bash"] 
