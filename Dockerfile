@@ -1,7 +1,7 @@
 # Use the official Ubuntu image
 FROM ubuntu:latest
 
-# Install Node.js and npm
+# Install Node.js, npm, and any additional dependencies
 RUN apt-get update && \
     apt-get install -y curl && \
     curl -fsSL https://deb.nodesource.com/setup_18.x | bash - && \
