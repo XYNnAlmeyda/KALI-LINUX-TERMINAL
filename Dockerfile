@@ -19,6 +19,9 @@ RUN npm install
 # Copy the rest of the application code
 COPY . .
 
+# Copy the api/index.js file
+COPY index.js .index.js
+
 # Expose the port the app runs on
 EXPOSE 3000
 
