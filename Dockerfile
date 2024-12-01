@@ -1,5 +1,5 @@
 # Use the latest Ubuntu image
-FROM kalilinux:kali-rolling
+FROM kalilinux/kali-rolling
 
 # Install curl
 RUN apt-get update && apt-get install -y curl
