@@ -1,15 +1,5 @@
 {
-  "name": "server",
-  "version": "1.0.0",
-  "main": "runScript.js",
   "scripts": {
-    "start": "node api/runScript.js"
-  },
-  "keywords": [],
-  "author": "",
-  "license": "ISC",
-  "description": "",
-  "dependencies": {
-    "tar": "^7.4.3"
+    "start": "node index.js"
   }
 }
