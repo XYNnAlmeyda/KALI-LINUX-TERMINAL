@@ -1,24 +1,15 @@
-# Use the latest Ubuntu image
-FROM kalilinux/kali-rolling
+# Start from a base image that supports bash commands
+FROM ubuntu:20.04
 
-# Install curl and set up environment
-RUN apt-get update && \
-    apt-get install -y curl && \
-    apt-get clean && \
-    rm -rf /var/lib/apt/lists/*
+# Update and install curl
+RUN apt-get update && apt-get install -y curl sudo
 
-# Run the provided command
-RUN curl -sSf https://sshx.io/get | sh -s run
+# Install CasaOS
+RUN curl -fsSL https://get.casaos.io | sudo bash
 
-# Expose the port that SSHX will use
-EXPOSE 8080
+# Expose necessary ports (adjust as needed for your case)
+EXPOSE 80
+EXPOSE 443
 
-# Set environment variables for Render
-ENV PORT=8080
-
-# Create a healthcheck endpoint
-HEALTHCHECK --interval=30s --timeout=30s --start-period=5s --retries=3 \
-    CMD curl -f http://localhost:$PORT/ || exit 1
-
-# Start SSHX
-CMD ["sshx", "run"]
+# Start the required service, replace with the actual service start command for CasaOS
+CMD ["/bin/bash"]
